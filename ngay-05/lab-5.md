@@ -7,12 +7,11 @@
 
 | Lần chạy | Bộ nhận diện đã có | Precision | Recall | F1 | Báo nhầm đáng chú ý nhất |
 |---|---|---:|---:|---:|---|
-| Khởi đầu | EMAIL, SDT đơn giản | … | … | … | … |
-| Sau khi sửa | … | … | … | … | … |
-
-- Bộ nhận diện nào khó nhất, vì sao: …
-- Một báo nhầm nhóm cố ý chấp nhận (và vì sao chấp nhận được): …
-- Nguồn của các mẫu regex (`Nhóm` hoặc tên công cụ AI và phần nhóm sửa): …
+| Khởi đầu | EMAIL, SDT đơn giản | 1.00 | 0.14 | 0.25 | Không có báo nhầm (0 báo nhầm)|
+| Sau khi sửa | EMAIL, SDT, CCCD, BIEN_SO, STK, THE | 1.00 | 0.56 | 0.72 | 0 báo nhầm (còn bỏ sót 2 BIEN_SO, 10 SDT và chưa làm HO_TEN, DIA_CHI)|
+- Bộ nhận diện nào khó nhất, vì sao: STK (dễ trùng các dãy số khác như mã giao dịch/mã đơn/số tiền nên phải đặt điểm thấp và dựa vào ngữ cảnh/loại trừ), SDT (nhiều biến thể dấu cách, dấu chấm và đầu +84), hoặc HO_TEN/DIA_CHI (tiếng Việt có dấu, cấu trúc câu tự do).
+- Một báo nhầm nhóm cố ý chấp nhận (và vì sao chấp nhận được): Chấp nhận nới một phần điều kiện cho SDT/STK để tránh bỏ sót số thật khi cần rà soát dữ liệu cá nhân, vì báo nhầm một dãy số thường vẫn an toàn hơn để lọt SĐT/CCCD/số thẻ thật.
+- Nguồn của các mẫu regex (`Nhóm` hoặc tên công cụ AI và phần nhóm sửa): Ghi rõ bộ khởi đầu lấy từ nhan-dien.json, các mẫu và tham số mới do nhóm tự viết/chỉnh dựa trên kết quả chạy quet_pii.py trên tập dev (nếu có dùng công cụ AI hỗ trợ thì ghi rõ tên công cụ và phần nhóm chỉnh sửa).
 
 ## Chặng 2 · Che theo người nhận
 

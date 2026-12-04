@@ -1,20 +1,120 @@
 {
-  "_ghi_chu": "Bộ nhận diện khởi đầu: chỉ có EMAIL và SDT dạng đơn giản. Nhóm sửa SDT và thêm CCCD, BIEN_SO, STK, THE, HO_TEN, DIA_CHI. Mỗi bộ: loai, mau (danh sách regex Python), diem (0–1), ngu_canh (từ đứng trước làm tăng điểm), loai_tru (từ đứng trước làm giảm điểm), kiem_tra (luhn | ma_tinh_cccd | bỏ trống). Ghi nguồn của mỗi bộ vào ngay-05/lab-5.md.",
+  "_ghi_chu": "Bản nháp Chặng 1 trên tập dev: sửa SDT và thêm CCCD, BIEN_SO, STK, THE. Nhớ kiểm tra lại BÁO NHẦM và BỎ SÓT sau khi chạy quet_pii.py.",
   "nguong": 0.5,
   "nhan_dien": [
     {
       "loai": "EMAIL",
-      "mau": ["[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"],
+      "mau": [
+        "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+      ],
       "diem": 0.9,
       "ngu_canh": [],
-      "loai_tru": []
+      "loai_tru": [],
+      "them_khi_co_ngu_canh": 0.35,
+      "kiem_tra": ""
     },
     {
       "loai": "SDT",
-      "mau": ["\\b0\\d{9}\\b"],
-      "diem": 0.6,
-      "ngu_canh": ["số điện thoại", "sđt", "gọi", "liên hệ"],
-      "loai_tru": []
+      "mau": [
+        "(?<!\\d)0(?:3|5|7|8|9)(?:[ .]?\\d){8}(?!\\d)"
+      ],
+      "diem": 0.45,
+      "ngu_canh": [
+        "số điện thoại",
+        "sđt",
+        "sdt",
+        "gọi",
+        "liên hệ",
+        "zalo"
+      ],
+      "loai_tru": [
+        "hotline",
+        "khiếu nại",
+        "chuyến"
+      ],
+      "them_khi_co_ngu_canh": 0.35,
+      "kiem_tra": ""
+    },
+    {
+      "loai": "CCCD",
+      "mau": [
+        "(?<!\\d)\\d{12}(?!\\d)"
+      ],
+      "diem": 0.35,
+      "ngu_canh": [
+        "cccd",
+        "căn cước",
+        "cmnd",
+        "số định danh"
+      ],
+      "loai_tru": [
+        "khiếu nại",
+        "đơn",
+        "mã"
+      ],
+      "them_khi_co_ngu_canh": 0.4,
+      "kiem_tra": "ma_tinh_cccd"
+    },
+    {
+      "loai": "BIEN_SO",
+      "mau": [
+        "\\b\\d{2}[A-Z]{1,2}[-\\s.]?\\d{3,5}(?:[.\\s-]?\\d{2})?\\b"
+      ],
+      "diem": 0.75,
+      "ngu_canh": [
+        "biển số",
+        "biển",
+        "xe"
+      ],
+      "loai_tru": [
+        "mã chuyến",
+        "chuyến"
+      ],
+      "them_khi_co_ngu_canh": 0.25,
+      "kiem_tra": ""
+    },
+    {
+      "loai": "STK",
+      "mau": [
+        "(?<!\\d)\\d{8,16}(?!\\d)"
+      ],
+      "diem": 0.2,
+      "ngu_canh": [
+        "stk",
+        "số tài khoản",
+        "tài khoản",
+        "ngân hàng",
+        "chuyển khoản"
+      ],
+      "loai_tru": [
+        "khiếu nại",
+        "mã giao dịch",
+        "mã chuyến",
+        "khuyến mãi"
+      ],
+      "them_khi_co_ngu_canh": 0.5,
+      "kiem_tra": ""
+    },
+    {
+      "loai": "THE",
+      "mau": [
+        "(?<!\\d)(?:\\d[ -]?){15}\\d(?!\\d)"
+      ],
+      "diem": 0.45,
+      "ngu_canh": [
+        "số thẻ",
+        "thẻ",
+        "visa",
+        "mastercard",
+        "thanh toán"
+      ],
+      "loai_tru": [
+        "mã giao dịch",
+        "mã đơn",
+        "khuyến mãi"
+      ],
+      "them_khi_co_ngu_canh": 0.35,
+      "kiem_tra": "luhn"
     }
   ]
 }
