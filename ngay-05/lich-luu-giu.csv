@@ -1,11 +1,11 @@
 tap_du_lieu,thoi_han_thang,tinh_tu,can_cu,khi_het_han,owner,ghi_chu
-anh_cccd_tai_xe,,cuoi_nam_tao,,,,
-anh_khuon_mat_tai_xe,,cuoi_nam_tao,,,,
-chat_ho_tro,,cuoi_nam_tao,,,,
-chung_tu_thanh_toan,,cuoi_nam_tao,,,,
-chuyen_di,,cuoi_nam_tao,,,,
-diem_gps_tho,,cuoi_nam_tao,,,,
-du_lieu_gsht,,cuoi_nam_tao,,,,
-ghi_am_tong_dai,,cuoi_nam_tao,,,,
-hinh_anh_lai_xe,,cuoi_nam_tao,,,,
-log_dang_nhap,,cuoi_nam_tao,,,,
+anh_cccd_tai_xe,12,cuoi_nam_tao,"Nghị định 356/2025/NĐ-CP khoản 1 Điều 4 điểm i, đ; chính sách nội bộ (chờ Pháp chế xác nhận thời hạn theo mục đích/nghỉ việc)",XOA,Trưởng khối Vận hành,"Lệnh giữ năm 2020 hết hiệu lực 30/06/2025; số 12 tháng là mốc chạy thử nghiệm, chờ Pháp chế chốt"
+anh_khuon_mat_tai_xe,12,cuoi_nam_tao,"Nghị định 356/2025/NĐ-CP khoản 1 Điều 4 điểm i, đ (sinh trắc học); chính sách nội bộ (chờ Pháp chế xác nhận thời hạn)",XOA,Trưởng khối Vận hành,"Ảnh đối chiếu đăng nhập; số 12 tháng là mốc chạy thử nghiệm, chờ Pháp chế chốt"
+chat_ho_tro,24,cuoi_nam_tao,"Luật Bảo vệ quyền lợi người tiêu dùng 19/2023/QH15 Điều 16, 17, 20; chưa có sàn luật riêng (hỏi Pháp chế xác nhận thời hạn và mục đích)",AN_DANH,Trưởng khối Vận hành,"Năm 2022 đang bị giữ pháp lý (vụ kiện tháng 8/2022) nên không xóa dù quá hạn; số 24 tháng là mốc chạy thử nghiệm"
+chung_tu_thanh_toan,120,cuoi_nam_tao,"Nghị định 174/2016/NĐ-CP Điều 13 (chứng từ kế toán dùng ghi sổ: tối thiểu 10 năm)",LUU_TRU_LANH,Trưởng khối Tài chính,"Mốc 120 tháng (10 năm) theo quy định kế toán; các năm quá hạn chuyển lưu trữ lạnh"
+chuyen_di,36,cuoi_nam_tao,"Nghị định 158/2024/NĐ-CP (hợp đồng vận tải điện tử; xác nhận điều khoản cụ thể và thời hạn sàn tối thiểu)",AN_DANH,Trưởng khối Vận hành,"Mốc 36 tháng là mốc chạy thử nghiệm theo sàn hợp đồng vận tải điện tử; rà lại điều khoản cụ thể"
+diem_gps_tho,12,cuoi_nam_tao,"Luật Bảo vệ quyền lợi người tiêu dùng 19/2023/QH15 Điều 16, 17, 20; không theo sàn thiết bị GSHT (hỏi Pháp chế xác nhận thời hạn)",XOA,Trưởng khối Vận hành,"GPS thô từ app mỗi 5s, tách khỏi thiết bị GSHT; số 12 tháng là mốc chạy thử nghiệm, chờ Pháp chế chốt"
+du_lieu_gsht,12,cuoi_nam_tao,"Thông tư 71/2024/TT-BCA; Nghị định 158/2024/NĐ-CP (dữ liệu thiết bị GSHT; đối chiếu điều khoản và sàn thời hạn)",LUU_TRU_LANH,Trưởng khối Vận hành,"Năm 2022 đang bị giữ pháp lý (vụ kiện tháng 8/2022) nên không xóa dù quá hạn; mốc 12 tháng là mốc chạy thử nghiệm"
+ghi_am_tong_dai,24,cuoi_nam_tao,"Luật Bảo vệ quyền lợi người tiêu dùng 19/2023/QH15 Điều 16, 17, 20; chưa có sàn luật riêng (hỏi Pháp chế xác nhận thời hạn và mục đích)",XOA,Trưởng khối Vận hành,"Năm 2022 đang bị giữ pháp lý (vụ kiện tháng 8/2022) nên không xóa dù quá hạn; số 24 tháng là mốc chạy thử nghiệm"
+hinh_anh_lai_xe,12,cuoi_nam_tao,"Thông tư 71/2024/TT-BCA; Nghị định 158/2024/NĐ-CP (hỏi Pháp chế đối chiếu sàn thời hạn và cách tính theo năm)",XOA,Trưởng khối Vận hành,"Camera giám sát người lái trong cabin; mốc 12 tháng là mốc chạy thử nghiệm để kiem_luu_giu.py tính được"
+log_dang_nhap,12,cuoi_nam_tao,"Luật Bảo vệ quyền lợi người tiêu dùng 19/2023/QH15 Điều 16, 17, 20; chưa có sàn luật riêng (hỏi Pháp chế xác nhận thời hạn và mục đích)",XOA,Chủ tịch hội đồng dữ liệu,"Nhật ký đăng nhập hệ thống nội bộ; số 12 tháng là mốc chạy thử nghiệm, chờ Pháp chế chốt"
