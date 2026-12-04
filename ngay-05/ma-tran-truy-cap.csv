@@ -1,17 +1,17 @@
-vai_tro,lop,quyen,dieu_kien,muc_dich_duoc_phep
-tong_dai_vien,CONG_KHAI,DAY_DU,,Trả lời hành khách về bảng giá và dịch vụ đã công bố
-tong_dai_vien,NOI_BO,TONG_HOP,,Hỗ trợ chung dựa trên số liệu tổng hợp, không xem dữ liệu định danh
-tong_dai_vien,MAT,KHONG,,Không truy cập; khi cần, chuyển cho bộ phận Tài chính hoặc Vận hành xử lý
-tong_dai_vien,HAN_CHE,CHE,co_ticket,Xử lý yêu cầu của hành khách có ticket; chỉ thấy bản che
-nha_khoa_hoc_du_lieu,CONG_KHAI,DAY_DU,,Phân tích dữ liệu đã công bố
-nha_khoa_hoc_du_lieu,NOI_BO,TONG_HOP,,Phân tích xu hướng và số liệu tổng hợp, không định danh
-nha_khoa_hoc_du_lieu,MAT,KHONG,,Không truy cập; nếu cần, dùng bộ dữ liệu đã ẩn danh do owner duyệt
-nha_khoa_hoc_du_lieu,HAN_CHE,TONG_HOP,co_ticket,Phân tích có ticket đã được owner duyệt; chỉ xuất số tổng hợp
-marketing,CONG_KHAI,DAY_DU,,Soạn nội dung quảng bá
-marketing,NOI_BO,TONG_HOP,,Lập kế hoạch chiến dịch theo nhóm khách, không định danh
-marketing,MAT,KHONG,,Không truy cập; dữ liệu MAT không dùng cho khuyến mại
-marketing,HAN_CHE,CHE,co_ticket,Gửi khuyến mại cho khách đã đồng ý nhận tin (dong_y_tiep_thi = true); không bán, không chia sẻ
-van_hanh_tai_xe,CONG_KHAI,DAY_DU,,Công bố bảng giá và thông tin dịch vụ
-van_hanh_tai_xe,NOI_BO,TONG_HOP,,Theo dõi vận hành theo tuyến, không định danh tài xế
-van_hanh_tai_xe,MAT,CHE,trong_ca,Xử lý hồ sơ tài xế trong ca làm việc; CCCD chỉ hiện bản che, sức khỏe chỉ hiện đạt hoặc không đạt
-van_hanh_tai_xe,HAN_CHE,CHE,trong_ca,Hỗ trợ chuyến đi cụ thể trong ca; không xuất dữ liệu
+﻿vai_tro,lop,quyen,dieu_kien,muc_dich_duoc_phep
+tong_dai_vien,CONG_KHAI,DAY_DU,,
+tong_dai_vien,NOI_BO,TONG_HOP,,goi_lai_khach;tra_cuu_khieu_nai
+tong_dai_vien,MAT,KHONG,,
+tong_dai_vien,HAN_CHE,CHE,co_ticket;trong_ca,goi_lai_khach;tra_cuu_khieu_nai
+nha_khoa_hoc_du_lieu,CONG_KHAI,DAY_DU,,
+nha_khoa_hoc_du_lieu,NOI_BO,TONG_HOP,,huan_luyen_mo_hinh_gia;phan_tich_kenh
+nha_khoa_hoc_du_lieu,MAT,KHONG,,
+nha_khoa_hoc_du_lieu,HAN_CHE,TOKEN,co_ticket,noi_bang_theo_khach;huan_luyen_mo_hinh_gia
+marketing,CONG_KHAI,DAY_DU,,
+marketing,NOI_BO,TONG_HOP,,gui_khuyen_mai
+marketing,MAT,KHONG,,
+marketing,HAN_CHE,KHONG,,
+van_hanh_tai_xe,CONG_KHAI,DAY_DU,,
+van_hanh_tai_xe,NOI_BO,TONG_HOP,,duyet_ho_so_tai_xe;xep_ca_tai_xe
+van_hanh_tai_xe,MAT,CHE,trong_ca,duyet_ho_so_tai_xe
+van_hanh_tai_xe,HAN_CHE,CHE,trong_ca,duyet_ho_so_tai_xe
