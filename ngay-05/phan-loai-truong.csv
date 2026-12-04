@@ -1,21 +1,21 @@
 bang,cot,lop,dlcn,can_cu,owner
-hanh_khach,ho_ten,HAN_CHE,co_ban,"NĐ 356/2025 Điều 3 khoản 1 mục (1)",Trưởng khối Vận hành
-hanh_khach,so_dien_thoai,HAN_CHE,co_ban,"NĐ 356/2025 Điều 3 (cần đối chiếu điểm)",Trưởng khối Vận hành
-hanh_khach,email,HAN_CHE,co_ban,"NĐ 356/2025 Điều 3 (cần đối chiếu điểm)",Trưởng khối Vận hành
-hanh_khach,ngay_sinh,HAN_CHE,co_ban,"NĐ 356/2025 Điều 3 (cần đối chiếu điểm)",Trưởng khối Vận hành
-hanh_khach,dong_y_tiep_thi,NOI_BO,co_ban,"Luật BVDLCN 2025; NĐ 356/2025 Điều 5 (cần xác nhận)",Trưởng Marketing
-chuyen_di,diem_don_vi_do_kinh_do,MAT,nhay_cam,"NĐ 356/2025 Điều 3 hoặc Điều 4 (chưa xác định điểm)",Trưởng khối Vận hành
-chuyen_di,lich_su_chuyen,HAN_CHE,co_ban,"NĐ 356/2025 Điều 3 (cần đối chiếu điểm)",Trưởng khối Vận hành
-chuyen_di,gia_cuoc_vnd,NOI_BO,co_ban,"NĐ 356/2025 Điều 3 (dữ liệu gắn với hành khách)",Trưởng khối Vận hành
-thanh_toan,so_the_token,MAT,nhay_cam,"NĐ 356/2025 Điều 4 khoản 1 điểm k",Trưởng khối Tài chính
-thanh_toan,so_the_4_so_cuoi,HAN_CHE,nhay_cam,"NĐ 356/2025 Điều 4 khoản 1 điểm k",Trưởng khối Tài chính
-tai_xe,so_cccd,MAT,co_ban,"NĐ 356/2025 Điều 3 (số định danh cá nhân, cần xác nhận)",Trưởng khối Vận hành
-tai_xe,anh_cccd,MAT,co_ban,"NĐ 356/2025 Điều 3 (cần xác nhận)",Trưởng khối Vận hành
-tai_xe,anh_khuon_mat,MAT,nhay_cam,"NĐ 356/2025 Điều 4 (sinh trắc học, cần đối chiếu điểm)",Trưởng khối Vận hành
-tai_xe,bien_so_xe,HAN_CHE,co_ban,"NĐ 356/2025 Điều 3 (cần đối chiếu điểm)",Trưởng khối Vận hành
-tai_xe,so_tai_khoan_ngan_hang,MAT,nhay_cam,"NĐ 356/2025 Điều 4 khoản 1 điểm k",Trưởng khối Tài chính
-tai_xe,khai_bao_suc_khoe,MAT,nhay_cam,"NĐ 356/2025 Điều 4 (sức khỏe, cần đối chiếu điểm)",Trưởng khối Vận hành
-tai_xe,diem_danh_gia,HAN_CHE,co_ban,"NĐ 356/2025 Điều 3 (cần đối chiếu điểm)",Trưởng khối Vận hành
-ho_tro,noi_dung_chat,HAN_CHE,nhay_cam,"NĐ 356/2025 Điều 3 và Điều 4 (có thể chứa đời sống riêng tư)",Trưởng khối Vận hành
-bao_cao,doanh_thu_theo_kenh_tuan,NOI_BO,khong,"Tổng hợp, không định danh",Trưởng khối Tài chính
-cong_ty,bang_gia_cong_bo,CONG_KHAI,khong,"Đã công bố trên website",Trưởng Marketing
+hanh_khach,ho_ten,MAT,co_ban,"NĐ 356/2025/NĐ-CP khoản 1 Điều 3 (họ, chữ đệm và tên khai sinh)",Trưởng khối Vận hành
+hanh_khach,so_dien_thoai,MAT,co_ban,"NĐ 356/2025/NĐ-CP khoản 7 Điều 3 (số điện thoại)",Trưởng khối Vận hành
+hanh_khach,email,MAT,co_ban,"NĐ 356/2025/NĐ-CP khoản 4, 10 Điều 3 (địa chỉ liên hệ, tài khoản số của cá nhân)",Trưởng khối Vận hành
+hanh_khach,ngay_sinh,MAT,co_ban,"NĐ 356/2025/NĐ-CP khoản 2 Điều 3 (ngày, tháng, năm sinh)",Trưởng khối Vận hành
+hanh_khach,dong_y_tiep_thi,NOI_BO,co_ban,"NĐ 356/2025/NĐ-CP khoản 11 Điều 3 (trạng thái đồng ý gắn với hành khách)",Trưởng Marketing
+chuyen_di,diem_don_vi_do_kinh_do,HAN_CHE,nhay_cam,"NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm h (vị trí của cá nhân xác định qua dịch vụ định vị)",Trưởng khối Vận hành
+chuyen_di,lich_su_chuyen,MAT,co_ban,"NĐ 356/2025/NĐ-CP khoản 11 Điều 3 (thông tin gắn với cá nhân; nếu ghép tọa độ chi tiết cần xét khoản 1 Điều 4 điểm h, l)",Trưởng khối Vận hành
+chuyen_di,gia_cuoc_vnd,NOI_BO,co_ban,"NĐ 356/2025/NĐ-CP khoản 11 Điều 3 (giá cước gắn với chuyến đi của hành khách cụ thể)",Trưởng khối Vận hành
+thanh_toan,so_the_token,HAN_CHE,nhay_cam,"NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm k (thông tin thẻ ngân hàng; dù đã token hóa vẫn là dữ liệu giả danh)",Trưởng khối Tài chính
+thanh_toan,so_the_4_so_cuoi,MAT,co_ban,"NĐ 356/2025/NĐ-CP khoản 11 Điều 3 (4 số cuối thẻ chỉ dùng đối chiếu, không đủ thực hiện thanh toán)",Trưởng khối Tài chính
+tai_xe,so_cccd,HAN_CHE,co_ban,"NĐ 356/2025/NĐ-CP khoản 7 Điều 3 (số định danh cá nhân; xếp HAN_CHE do rủi ro mạo danh cao khi lộ)",Trưởng khối Vận hành
+tai_xe,anh_cccd,HAN_CHE,nhay_cam,"NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm i (hình ảnh thẻ căn cước, CCCD)",Trưởng khối Vận hành
+tai_xe,anh_khuon_mat,HAN_CHE,nhay_cam,"NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm đ (dữ liệu sinh trắc học đối chiếu đăng nhập)",Trưởng khối Vận hành
+tai_xe,bien_so_xe,MAT,co_ban,"NĐ 356/2025/NĐ-CP khoản 7 Điều 3 (số biển số xe)",Trưởng khối Vận hành
+tai_xe,so_tai_khoan_ngan_hang,HAN_CHE,nhay_cam,"NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm k (thông tin tài khoản ngân hàng của cá nhân)",Trưởng khối Tài chính
+tai_xe,khai_bao_suc_khoe,HAN_CHE,nhay_cam,"NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm d (tình trạng sức khỏe)",Trưởng khối Vận hành
+tai_xe,diem_danh_gia,MAT,co_ban,"NĐ 356/2025/NĐ-CP khoản 11 Điều 3 (thông tin đánh giá gắn với tài xế cụ thể)",Trưởng khối Vận hành
+ho_tro,noi_dung_chat,HAN_CHE,nhay_cam,"NĐ 356/2025/NĐ-CP khoản 1 Điều 4 điểm c, i, k (chat tự do có thể chứa đời sống riêng tư, CCCD, tài khoản ngân hàng)",Trưởng khối Vận hành
+bao_cao,doanh_thu_theo_kenh_tuan,NOI_BO,khong,"Dữ liệu tổng hợp theo kênh mỗi tuần, không định danh cá nhân",Trưởng khối Tài chính
+cong_ty,bang_gia_cong_bo,CONG_KHAI,khong,"Đã duyệt và công bố công khai trên website",Trưởng Marketing

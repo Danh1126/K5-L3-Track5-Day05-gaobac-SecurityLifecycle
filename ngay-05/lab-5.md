@@ -1,4 +1,4 @@
-# Lab 5 · Ai được xem, ở dạng nào, trong bao lâu · Nhóm …
+# Lab 5 · Ai được xem, ở dạng nào, trong bao lâu · Nhóm gao-bac
 
 > Điền trong giờ. Mỗi ô "…" phải được thay bằng nội dung thật trước khi chạy `python3 -m labkit`.
 > Ghi đúng kết quả máy in ra; không chạy lại cho tới khi đẹp.
@@ -8,10 +8,10 @@
 | Lần chạy | Bộ nhận diện đã có | Precision | Recall | F1 | Báo nhầm đáng chú ý nhất |
 |---|---|---:|---:|---:|---|
 | Khởi đầu | EMAIL, SDT đơn giản | 1.00 | 0.14 | 0.25 | Không có báo nhầm (0 báo nhầm)|
-| Sau khi sửa | EMAIL, SDT, CCCD, BIEN_SO, STK, THE | 1.00 | 0.56 | 0.72 | 0 báo nhầm (còn bỏ sót 2 BIEN_SO, 10 SDT và chưa làm HO_TEN, DIA_CHI)|
-- Bộ nhận diện nào khó nhất, vì sao: STK (dễ trùng các dãy số khác như mã giao dịch/mã đơn/số tiền nên phải đặt điểm thấp và dựa vào ngữ cảnh/loại trừ), SDT (nhiều biến thể dấu cách, dấu chấm và đầu +84), hoặc HO_TEN/DIA_CHI (tiếng Việt có dấu, cấu trúc câu tự do).
+| Sau khi sửa | EMAIL, SDT, CCCD, BIEN_SO, STK, THE, HO_TEN, DIA_CHI | 1.00 | 1.00 | 1.00 | Không có báo nhầm (84/84 đúng trên tập dev; 0 báo nhầm, 0 bỏ sót) |
+- Bộ nhận diện nào khó nhất, vì sao: STK (dễ trùng các dãy số khác như mã giao dịch/mã đơn/số tiền nên phải đặt điểm thấp và dựa vào ngữ cảnh/loại trừ), SDT (nhiều biến thể dấu cách, dấu chấm và đầu +84), và HO_TEN/DIA_CHI (tiếng Việt có dấu, cấu trúc câu tự do).
 - Một báo nhầm nhóm cố ý chấp nhận (và vì sao chấp nhận được): Chấp nhận nới một phần điều kiện cho SDT/STK để tránh bỏ sót số thật khi cần rà soát dữ liệu cá nhân, vì báo nhầm một dãy số thường vẫn an toàn hơn để lọt SĐT/CCCD/số thẻ thật.
-- Nguồn của các mẫu regex (`Nhóm` hoặc tên công cụ AI và phần nhóm sửa): Ghi rõ bộ khởi đầu lấy từ nhan-dien.json, các mẫu và tham số mới do nhóm tự viết/chỉnh dựa trên kết quả chạy quet_pii.py trên tập dev (nếu có dùng công cụ AI hỗ trợ thì ghi rõ tên công cụ và phần nhóm chỉnh sửa).
+- Nguồn của các mẫu regex (`Nhóm` hoặc tên công cụ AI và phần nhóm sửa): Bộ khởi đầu EMAIL và SDT lấy từ file `ngay-05/nhan-dien.json` của lab; các bộ nhận diện CCCD, BIEN_SO, STK, THE, HO_TEN, DIA_CHI và tinh chỉnh điểm, từ ngữ cảnh, từ loại trừ do nhóm tự thiết kế và kiểm thử trên tập dev bằng `scripts/quet_pii.py`.
 
 ## Chặng 2 · Che theo người nhận
 
@@ -36,13 +36,13 @@ Ba loại còn lại là EMAIL, BIEN_SO và DIA_CHI cũng được thay bằng c
 | Yêu cầu | Kết quả máy in | Nhóm có đồng ý không | Nếu không, nhóm sửa gì trong ma trận |
 |---|---|---|---|
 | Y01 | CẤP (`CHE` tên và SDT) | Đồng ý có điều kiện | Giữ quyền `CHE`. Tổng đài cần gọi qua hệ thống ẩn số vì không xem được số điện thoại đầy đủ. |
-| Y02 | TỪ CHỐI | Đồng ý | Không cần sửa. Tổng đài viên không có nhiệm vụ xem CCCD của tài xế. |
+| Y02 | TỪ CHỐI (mục đích `goi_lai_khach` không được phép trên lớp `HAN_CHE`) | Đồng ý | Không cần sửa. Tổng đài viên không có nhiệm vụ xem CCCD của tài xế khi gọi lại khách. |
 | Y03 | CẤP MỘT PHẦN (GPS: `KHONG`, giá cước: `TONG_HOP`) | Đồng ý với phần dữ liệu tổng hợp | Giữ nguyên. Việc huấn luyện mô hình giá không mặc nhiên cần tọa độ gốc. |
 | Y04 | TỪ CHỐI (thiếu `co_ticket`) | Đồng ý | Giữ điều kiện có ticket trước khi cho phép nối dữ liệu theo khách. |
 | Y05 | CẤP MỘT PHẦN (email: `KHONG`, đồng ý tiếp thị: `TONG_HOP`) | Đồng ý, nhưng chưa đủ điều kiện gửi email | Chưa sửa. Khi triển khai chiến dịch vẫn phải kiểm tra sự đồng ý của từng khách hàng. |
 | Y06 | TỪ CHỐI | Đồng ý | Không cần sửa. Marketing không được xem vị trí gốc để gửi khuyến mại. |
 | Y07 | CẤP (`CHE` ảnh CCCD và số CCCD) | Đồng ý ở mức xem bản che | Giữ quyền hiện tại. Nếu cần đối chiếu bản gốc để duyệt hồ sơ, phải xin phê duyệt riêng. |
-| Y08 | TỪ CHỐI (thiếu `trong_ca`) | Đồng ý | Không cần sửa. Yêu cầu phát sinh ngoài ca làm việc. |
+| Y08 | TỪ CHỐI (thiếu `co_ticket`, `trong_ca`) | Đồng ý | Không cần sửa. Yêu cầu phát sinh ngoài ca làm việc, không có ticket và mục đích xếp ca không được phép truy cập dữ liệu sức khỏe nhạy cảm. |
 | Y09 | TỪ CHỐI (thiếu `trong_ca`) | Đồng ý | Không cần sửa. Tổng đài không được tra cứu nội dung chat ngoài ca. |
 | Y10 | CẤP (`TONG_HOP`) | Đồng ý | Không cần sửa. Báo cáo doanh thu được cấp ở dạng tổng hợp. |
 
@@ -53,14 +53,20 @@ Ba loại còn lại là EMAIL, BIEN_SO và DIA_CHI cũng được thay bằng c
 
 | Việc | Tổng số dòng (từ `kiem_luu_giu.py`) |
 |---|---:|
-| XOA | … |
-| AN_DANH | … |
-| LUU_TRU_LANH | … |
-| GIỮ PHÁP LÝ | … |
+| XOA | 123.164.000 |
+| AN_DANH | 2.860.000 |
+| LUU_TRU_LANH | 14.470.000 |
+| GIỮ PHÁP LÝ | 1.989.000 |
 
-- Ba tập có sàn luật vận tải (`chuyen_di`, `du_lieu_gsht`, `hinh_anh_lai_xe`): văn bản, điều, số tháng tối thiểu; và vì sao `diem_gps_tho` không theo sàn GSHT: …
-- Tập dữ liệu nhóm chưa chắc căn cứ pháp lý, và câu hỏi gửi Pháp chế: …
-- Vì sao dữ liệu đang giữ pháp lý không được xóa dù đã hết hạn, và ai được gỡ lệnh giữ: …
-- Ai ký lệnh xóa, và bằng chứng xóa lưu ở đâu: …
+*(Ngoài ra còn `181.565.000` dòng đang ở trạng thái **GIỮ** vì vẫn còn trong thời hạn lưu giữ tính đến ngày `2026-12-03`.)*
 
-**Kết luận:** …
+- Ba tập có sàn luật vận tải (`chuyen_di`, `du_lieu_gsht`, `hinh_anh_lai_xe`): văn bản, điều, số tháng tối thiểu; và vì sao `diem_gps_tho` không theo sàn GSHT:
+  - `chuyen_di`: **Nghị định 158/2024/NĐ-CP, khoản 2 Điều 18** — đơn vị kinh doanh vận tải sử dụng hợp đồng vận tải điện tử phải lưu trữ dữ liệu hợp đồng điện tử tối thiểu **36 tháng (03 năm)**.
+  - `du_lieu_gsht`: **Thông tư 71/2024/TT-BCA, khoản 5 Điều 11** — đơn vị kinh doanh vận tải phải cập nhật, lưu trữ dữ liệu thu thập từ thiết bị giám sát hành trình (GSHT) tối thiểu **12 tháng (01 năm)**.
+  - `hinh_anh_lai_xe`: **Thông tư 71/2024/TT-BCA, khoản 5 Điều 11** — đơn vị kinh doanh vận tải phải lưu trữ dữ liệu từ thiết bị ghi nhận hình ảnh người lái xe tối thiểu **03 tháng**.
+  - Vì sao `diem_gps_tho` không theo sàn GSHT: `diem_gps_tho` là tọa độ GPS thô gửi mỗi 5 giây từ ứng dụng điện thoại tài xế (dùng cho định vị trên app, tính cước và xử lý khiếu nại lộ trình), tách biệt với thiết bị GSHT chuyên dụng gắn trên xe theo quy chuẩn (truyền mỗi 30 giây). Vì không thuộc phạm vi sàn lưu trữ của Thông tư 71/2024/TT-BCA, tập này phải tuân thủ nguyên tắc tối thiểu hóa dữ liệu vị trí nhạy cảm theo Nghị định 356/2025/NĐ-CP (khoản 1 Điều 4 điểm h) và công khai thời hạn lưu giữ theo Luật BVQLNTD 19/2023/QH15 (Điều 16, 17, 20).
+- Tập dữ liệu nhóm chưa chắc căn cứ pháp lý, và câu hỏi gửi Pháp chế: Các tập không có sàn luật chuyên ngành riêng gồm `anh_cccd_tai_xe`, `anh_khuon_mat_tai_xe`, `diem_gps_tho`, `chat_ho_tro` và `ghi_am_tong_dai`. Câu hỏi gửi Pháp chế: (1) Với `anh_cccd_tai_xe` và `anh_khuon_mat_tai_xe` (dữ liệu cá nhân nhạy cảm theo khoản 1 Điều 4 điểm i, đ Nghị định 356/2025/NĐ-CP), mốc tính thời hạn xóa 12 tháng nên tính từ cuối năm tạo hay tính từ thời điểm tài xế chấm dứt hợp tác, và có cần xóa sớm hơn ngay sau khi hoàn tất eKYC không? (2) Với `diem_gps_tho` (đề xuất 12 tháng), `chat_ho_tro` và `ghi_am_tong_dai` (đề xuất 24 tháng), thời hạn nội bộ này có phù hợp với thời hiệu giải quyết khiếu nại theo Luật BVQLNTD 19/2023/QH15 (Điều 16, 17, 20) hay có thể rút ngắn `diem_gps_tho` xuống 3–6 tháng để giảm rủi ro lưu trữ vị trí cá nhân không?
+- Vì sao dữ liệu đang giữ pháp lý không được xóa dù đã hết hạn, và ai được gỡ lệnh giữ: Dữ liệu đang bị giữ pháp lý (`chat_ho_tro`, `ghi_am_tong_dai` và `du_lieu_gsht` năm 2022 phục vụ vụ kiện tai nạn tháng 8/2022) là chứng cứ cho tranh chấp, tố tụng hoặc thanh tra đang diễn ra; việc xóa dù đã quá hạn thông thường sẽ làm mất chứng cứ, vi phạm nghĩa vụ cung cấp tài liệu và gây bất lợi pháp lý nghiêm trọng cho CaseCo. Chỉ **Trưởng ban Pháp chế** (hoặc chức danh có thẩm quyền ban hành lệnh giữ ban đầu bằng văn bản, như Kế toán trưởng/Pháp chế sau khi thanh tra kết thúc) mới được gỡ lệnh giữ bằng văn bản có ngày hết hiệu lực (ví dụ lệnh giữ `anh_cccd_tai_xe` năm 2020 hết hiệu lực ngày `2025-06-30`); Data Engineering/IT không có quyền tự gỡ.
+- Ai ký lệnh xóa, và bằng chứng xóa lưu ở đâu: **Data Owner** (chức danh nghiệp vụ sở hữu tập dữ liệu: `Trưởng khối Vận hành`, `Trưởng khối Tài chính`, `Chủ tịch hội đồng dữ liệu`) là người ký duyệt lệnh xóa/ẩn danh định kỳ sau khi **Trưởng ban Pháp chế** xác nhận không có lệnh giữ pháp lý còn hiệu lực; **Data Engineering / IT** (custodian) chỉ thực thi kỹ thuật theo lệnh đã duyệt. **Bằng chứng xóa** (biên bản tiêu hủy ghi rõ tên tập dữ liệu, phân vùng năm, số dòng đã xử lý, phương pháp xóa/ẩn danh, thời điểm, người duyệt, người thực thi và kết quả đối soát — không lưu lại dữ liệu cá nhân gốc) được lưu trong **sổ nhật ký kiểm toán tuân thủ chỉ-đọc (compliance audit log)** do DPO và Pháp chế giám sát.
+
+**Kết luận:** Với 20 trường dữ liệu được phân vào 4 lớp khớp Nghị định 356/2025/NĐ-CP, bộ nhận diện PII đạt F1 = 1.00 trên tập dev và đã che 217 phát hiện trên tập kiểm (token hóa `SDT`, thay nhãn các loại còn lại), ma trận truy cập 4 vai trò × 4 lớp áp dụng mặc định từ chối kết hợp điều kiện ABAC (`co_ticket`, `trong_ca`) cùng kiểm soát mục đích, và lịch lưu giữ 10 tập dữ liệu bám đúng 5 sàn luật bắt buộc (kế toán, hợp đồng vận tải điện tử, GSHT, camera lái xe, nhật ký hệ thống), CaseCo trả lời trọn vẹn câu hỏi "ai được xem, ở dạng nào, trong bao lâu": sẵn sàng xóa `123.164.000` dòng, ẩn danh `2.860.000` dòng, chuyển lưu trữ lạnh `14.470.000` dòng quá hạn, đồng thời bảo toàn `1.989.000` dòng đang giữ pháp lý và giữ lại `181.565.000` dòng còn hạn.
