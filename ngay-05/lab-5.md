@@ -32,18 +32,19 @@
 
 | Yêu cầu | Kết quả máy in | Nhóm có đồng ý không | Nếu không, nhóm sửa gì trong ma trận |
 |---|---|---|---|
-| Y01 | … | … | … |
-| Y02 | … | … | … |
-| Y03 | … | … | … |
-| Y04 | … | … | … |
-| Y05 | … | … | … |
-| Y06 | … | … | … |
-| Y07 | … | … | … |
-| Y08 | … | … | … |
-| Y09 | … | … | … |
-| Y10 | … | … | … |
+| Y01 | CẤP (`CHE` tên và SDT) | Đồng ý có điều kiện | Giữ quyền `CHE`. Tổng đài cần gọi qua hệ thống ẩn số vì không xem được số điện thoại đầy đủ. |
+| Y02 | TỪ CHỐI | Đồng ý | Không cần sửa. Tổng đài viên không có nhiệm vụ xem CCCD của tài xế. |
+| Y03 | CẤP MỘT PHẦN (GPS: `KHONG`, giá cước: `TONG_HOP`) | Đồng ý với phần dữ liệu tổng hợp | Giữ nguyên. Việc huấn luyện mô hình giá không mặc nhiên cần tọa độ gốc. |
+| Y04 | TỪ CHỐI (thiếu `co_ticket`) | Đồng ý | Giữ điều kiện có ticket trước khi cho phép nối dữ liệu theo khách. |
+| Y05 | CẤP MỘT PHẦN (email: `KHONG`, đồng ý tiếp thị: `TONG_HOP`) | Đồng ý, nhưng chưa đủ điều kiện gửi email | Chưa sửa. Khi triển khai chiến dịch vẫn phải kiểm tra sự đồng ý của từng khách hàng. |
+| Y06 | TỪ CHỐI | Đồng ý | Không cần sửa. Marketing không được xem vị trí gốc để gửi khuyến mại. |
+| Y07 | CẤP (`CHE` ảnh CCCD và số CCCD) | Đồng ý ở mức xem bản che | Giữ quyền hiện tại. Nếu cần đối chiếu bản gốc để duyệt hồ sơ, phải xin phê duyệt riêng. |
+| Y08 | TỪ CHỐI (thiếu `trong_ca`) | Đồng ý | Không cần sửa. Yêu cầu phát sinh ngoài ca làm việc. |
+| Y09 | TỪ CHỐI (thiếu `trong_ca`) | Đồng ý | Không cần sửa. Tổng đài không được tra cứu nội dung chat ngoài ca. |
+| Y10 | CẤP (`TONG_HOP`) | Đồng ý | Không cần sửa. Báo cáo doanh thu được cấp ở dạng tổng hợp. |
 
-- Một chỗ cần tách nhiệm vụ (segregation of duties) trong CaseCo: …
+
+- Một chỗ cần tách nhiệm vụ (segregation of duties) trong CaseCo: Marketing được đề xuất chiến dịch nhưng không tự quyết định việc sử dụng dữ liệu hành khách hoặc cấp quyền xem dữ liệu cá nhân. Owner nghiệp vụ xem xét mục đích sử dụng trong phạm vi được giao. DPO kiểm tra yêu cầu bảo vệ dữ liệu cá nhân, còn Data Engineering chỉ triển khai phân quyền sau khi có phê duyệt. Theo cách phân quyền đã thống nhất ở Day 02, đề xuất chia sẻ dữ liệu ra ngoài phải được Hội đồng dữ liệu quyết định.
 
 ## Chặng 4 · Lịch lưu giữ
 
