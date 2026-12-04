@@ -1,21 +1,21 @@
 bang,cot,lop,dlcn,can_cu,owner
-hanh_khach,ho_ten,,,,
-hanh_khach,so_dien_thoai,,,,
-hanh_khach,email,,,,
-hanh_khach,ngay_sinh,,,,
-hanh_khach,dong_y_tiep_thi,,,,
-chuyen_di,diem_don_vi_do_kinh_do,,,,
-chuyen_di,lich_su_chuyen,,,,
-chuyen_di,gia_cuoc_vnd,,,,
-thanh_toan,so_the_token,,,,
-thanh_toan,so_the_4_so_cuoi,,,,
-tai_xe,so_cccd,,,,
-tai_xe,anh_cccd,,,,
-tai_xe,anh_khuon_mat,,,,
-tai_xe,bien_so_xe,,,,
-tai_xe,so_tai_khoan_ngan_hang,,,,
-tai_xe,khai_bao_suc_khoe,,,,
-tai_xe,diem_danh_gia,,,,
-ho_tro,noi_dung_chat,,,,
-bao_cao,doanh_thu_theo_kenh_tuan,,,,
-cong_ty,bang_gia_cong_bo,,,,
+hanh_khach,ho_ten,HAN_CHE,Cơ bản,"NĐ 356/2025 Điều 3 khoản 1 mục (1)",Trưởng khối Vận hành 
+hanh_khach,so_dien_thoai,HAN_CHE,Cơ bản,"NĐ 356/2025 Điều 3 (cần đối chiếu điểm)",Trưởng khối Vận hành 
+hanh_khach,email,HAN_CHE,Cơ bản,"NĐ 356/2025 Điều 3 (cần đối chiếu điểm)",Trưởng khối Vận hành 
+hanh_khach,ngay_sinh,HAN_CHE,Cơ bản,"NĐ 356/2025 Điều 3 (cần đối chiếu điểm)",Trưởng khối Vận hành 
+hanh_khach,dong_y_tiep_thi,NOI_BO,Cơ bản,"Luật BVDLCN 2025; NĐ 356/2025 Điều 5 (cần xác nhận)",Trưởng Marketing
+chuyen_di,diem_don_vi_do_kinh_do,MAT,Cơ bản hoặc Nhạy cảm (chưa xác định),"NĐ 356/2025 Điều 3 hoặc Điều 4 (chưa xác định điểm)",Trưởng khối Vận hành 
+chuyen_di,lich_su_chuyen,HAN_CHE,Cơ bản,"NĐ 356/2025 Điều 3 (cần đối chiếu điểm)",Trưởng khối Vận hành
+chuyen_di,gia_cuoc_vnd,NOI_BO,Không (Cơ bản khi gắn với hành khách),"NĐ 356/2025 Điều 3",Trưởng khối Vận hành 
+thanh_toan,so_the_token,MAT,Nhạy cảm (đề xuất),"NĐ 356/2025 Điều 4 khoản 1 điểm k",Trưởng khối Tài chính
+thanh_toan,so_the_4_so_cuoi,HAN_CHE,Nhạy cảm (đề xuất),"NĐ 356/2025 Điều 4 khoản 1 điểm k",Trưởng khối Tài chính 
+tai_xe,so_cccd,MAT,Cơ bản (cần xác nhận),"NĐ 356/2025 Điều 3 (số định danh cá nhân)",Trưởng khối Vận hành 
+tai_xe,anh_cccd,MAT,Cơ bản (cần xác nhận),"NĐ 356/2025 Điều 3",Trưởng khối Vận hành (emvuthosan) 
+tai_xe,anh_khuon_mat,MAT,Nhạy cảm,"NĐ 356/2025 Điều 4 (sinh trắc học, cần đối chiếu điểm)",Trưởng khối Vận hành 
+tai_xe,bien_so_xe,HAN_CHE,Cơ bản,"NĐ 356/2025 Điều 3 (cần đối chiếu điểm)",Trưởng khối Vận hành 
+tai_xe,so_tai_khoan_ngan_hang,MAT,Nhạy cảm,"NĐ 356/2025 Điều 4 khoản 1 điểm k",Trưởng khối Tài chính 
+tai_xe,khai_bao_suc_khoe,MAT,Nhạy cảm,"NĐ 356/2025 Điều 4 (sức khỏe, cần đối chiếu điểm)",Trưởng khối Vận hành 
+tai_xe,diem_danh_gia,HAN_CHE,Cơ bản,"NĐ 356/2025 Điều 3 (cần đối chiếu điểm)",Trưởng khối Vận hành 
+ho_tro,noi_dung_chat,HAN_CHE,Cơ bản; có thể Nhạy cảm,"NĐ 356/2025 Điều 3 và Điều 4",Trưởng khối Vận hành 
+bao_cao,doanh_thu_theo_kenh_tuan,NOI_BO,Không,"Tổng hợp, không định danh",Trưởng khối Tài chính
+cong_ty,bang_gia_cong_bo,CONG_KHAI,Không,"Đã công bố trên website",Trưởng Marketing 
