@@ -17,15 +17,19 @@
 
 | Loại | Toán tử trong `chinh-sach-che.json` | Người nhận bản đã che | Vì sao chọn toán tử này |
 |---|---|---|---|
-| SDT | … | … | … |
-| CCCD | … | … | … |
-| STK | … | … | … |
-| THE | … | … | … |
-| HO_TEN | … | … | … |
+| SDT | `token` | Nhà khoa học dữ liệu | Dùng để nối các tin nhắn với chuyến đi theo cùng khách hàng mà không cần xem số điện thoại thật. |
+| CCCD | `thay:<CCCD>` | Nhà khoa học dữ liệu | Không cần số căn cước để phân tích dữ liệu chat. |
+| STK | `thay:<STK>` | Nhà khoa học dữ liệu | Không cần thông tin tài khoản ngân hàng trong tập phân tích. |
+| THE | `thay:<THE>` | Nhà khoa học dữ liệu | Thay số thẻ bằng nhãn để tránh lộ thông tin thanh toán. |
+| HO_TEN | `thay:<HO_TEN>` | Nhà khoa học dữ liệu | Không cần biết tên thật của người trong cuộc trò chuyện. |
 
-- Nhà khoa học dữ liệu cần nối chat với chuyến theo khách mà không thấy số điện thoại. Toán tử nào làm được, và vì sao `thay` không làm được: …
-- Ai giữ khóa `CASECO_KHOA_TOKEN` (không phải người nhận dữ liệu), và nhân viên tổng đài được thấy số thật trong trường hợp nào: …
-- Bản `ket-qua/chat_kiem_da_che.csv` có được dán vào trợ lý AI công cộng không? Trả lời theo lớp dữ liệu của bản đã che: …
+Ba loại còn lại là EMAIL, BIEN_SO và DIA_CHI cũng được thay bằng các nhãn tương ứng trong file chính sách che.
+
+- Nhà khoa học dữ liệu cần nối chat với chuyến theo khách mà không thấy số điện thoại. Toán tử nào làm được, và vì sao `thay` không làm được: Nhóm chọn `token` cho SDT. Cùng một số điện thoại, sau khi chuẩn hóa và dùng cùng khóa, sẽ tạo ra cùng token để đối chiếu các bản ghi. Nếu dùng `thay:<SDT>`, tất cả số điện thoại đều thành một nhãn giống nhau nên không thể xác định các bản ghi của cùng khách hàng. Token vẫn có thể dùng để liên kết thông tin về một người, vì vậy dữ liệu này mới được giả danh chứ chưa được ẩn danh hoàn toàn.
+- Ai giữ khóa `CASECO_KHOA_TOKEN` (không phải người nhận dữ liệu), và nhân viên tổng đài được thấy số thật trong trường hợp nào: Nhóm đề xuất Trưởng Data Engineering giữ vai trò custodian và quản lý khóa trong kho bí mật, không đưa vào repo hoặc giao cho nhà khoa học dữ liệu. Tổng đài chỉ được sử dụng số thật khi xử lý yêu cầu hỗ trợ hợp lệ và được cấp quyền phù hợp. Ma trận hiện tại chỉ cấp quyền `CHE`, nên nếu cần gọi khách thì nên dùng hệ thống gọi ẩn số. Trường hợp cần truy cập số đầy đủ phải có phê duyệt ngoại lệ và lưu nhật ký. Lần chạy thử đang dùng khóa mẫu của lab, không dùng khóa đó khi xử lý dữ liệu thật.
+- Bản `ket-qua/chat_kiem_da_che.csv` có được dán vào trợ lý AI công cộng không? Trả lời theo lớp dữ liệu của bản đã che: Không. Dù số điện thoại đã được token hóa và các trường nhận diện được thay bằng nhãn, nội dung chat vẫn có thể chứa dữ liệu nội bộ hoặc cho phép liên kết các bản ghi theo khách hàng. Bản này chưa được xác nhận là dữ liệu công khai hay đã ẩn danh hoàn toàn. Muốn chia sẻ cho dịch vụ bên ngoài cần đánh giá lại mục đích sử dụng, lớp dữ liệu và quyền phê duyệt.
+
+**Kết quả kiểm thử:** Nhóm chạy `py scripts/quet_pii.py --tap kiem --che` trên 180 tin nhắn. Chương trình ghi nhận 217 phát hiện và tạo hai file `ket-qua/phat_hien_kiem.csv`, `ket-qua/chat_kiem_da_che.csv`. Bản chat sau che có 47 SDT được thay bằng token, cùng với 31 EMAIL, 23 CCCD, 24 BIEN_SO, 19 STK, 13 THE, 50 HO_TEN và 10 DIA_CHI được thay bằng nhãn. Kiểm tra lại file xuất không thấy số điện thoại còn nguyên theo các mẫu đã rà soát. Tập kiểm không có nhãn trong repo nên chưa thể tính Precision, Recall hoặc F1 cho 217 phát hiện. Kết quả này không đồng nghĩa với việc mọi dữ liệu cá nhân đều đã được loại bỏ.
 
 ## Chặng 3 · Ma trận truy cập trên 10 yêu cầu
 

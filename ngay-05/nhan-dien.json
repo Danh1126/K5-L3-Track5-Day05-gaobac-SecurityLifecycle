@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "Bản nháp Chặng 1 trên tập dev: sửa SDT và thêm CCCD, BIEN_SO, STK, THE. Nhớ kiểm tra lại BÁO NHẦM và BỎ SÓT sau khi chạy quet_pii.py.",
+  "_ghi_chu": "Bộ nhận diện PII cho dữ liệu giả lập CaseCo. Các mẫu regex và ngưỡng đã được kiểm tra trên tập dev, không tinh chỉnh theo tập kiểm. Cần đánh giá thêm trên dữ liệu mới trước khi triển khai thực tế.",
   "nguong": 0.5,
   "nhan_dien": [
     {
@@ -16,23 +16,27 @@
     {
       "loai": "SDT",
       "mau": [
-        "(?<!\\d)0(?:3|5|7|8|9)(?:[ .]?\\d){8}(?!\\d)"
+        "(?<![\\w+])(?:\\+84[ .-]?|0)(?:3|5|7|8|9)(?:[ .-]?\\d){8}(?!\\d)"
       ],
-      "diem": 0.45,
+      "diem": 0.65,
       "ngu_canh": [
         "số điện thoại",
         "sđt",
         "sdt",
         "gọi",
         "liên hệ",
-        "zalo"
+        "zalo",
+        "điện thoại",
+        "số liên lạc"
       ],
       "loai_tru": [
-        "hotline",
-        "khiếu nại",
-        "chuyến"
+        "mã giao dịch",
+        "mã hồ sơ",
+        "mã chuyến",
+        "số tài khoản",
+        "stk"
       ],
-      "them_khi_co_ngu_canh": 0.35,
+      "them_khi_co_ngu_canh": 0.25,
       "kiem_tra": ""
     },
     {
@@ -58,9 +62,9 @@
     {
       "loai": "BIEN_SO",
       "mau": [
-        "\\b\\d{2}[A-Z]{1,2}[-\\s.]?\\d{3,5}(?:[.\\s-]?\\d{2})?\\b"
+        "(?<![A-Za-z0-9])\\d{2}[A-Z](?:[A-Z]|\\d)?[- .]?\\d{3}(?:[. -]?\\d{2})?(?![A-Za-z0-9])"
       ],
-      "diem": 0.75,
+      "diem": 0.8,
       "ngu_canh": [
         "biển số",
         "biển",
@@ -68,9 +72,9 @@
       ],
       "loai_tru": [
         "mã chuyến",
-        "chuyến"
+        "mã đơn"
       ],
-      "them_khi_co_ngu_canh": 0.25,
+      "them_khi_co_ngu_canh": 0.15,
       "kiem_tra": ""
     },
     {
@@ -115,6 +119,33 @@
       ],
       "them_khi_co_ngu_canh": 0.35,
       "kiem_tra": "luhn"
+    },
+    {
+      "loai": "HO_TEN",
+      "mau": [
+        "(?:(?<=Khách\\ )|(?<=khách\\ )|(?<=tài\\ xế\\ )|(?<=Tài\\ xế\\ )|(?<=Anh\\ )|(?<=anh\\ )|(?<=Chị\\ )|(?<=chị\\ )|(?<=cho\\ chị\\ )|(?<=cho\\ anh\\ )|(?<=chủ\\ tài\\ khoản\\ )|(?<=Chủ\\ tài\\ khoản\\ )|(?<=tên\\ trên\\ thẻ\\ )|(?<=Tên\\ trên\\ thẻ\\ )|(?<=họ\\ tên\\ )|(?<=Họ\\ tên\\ )|(?<=người\\ gửi\\ )|(?<=người\\ nhận\\ ))[A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝĂĐĨŨƠƯẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼẾỀỂỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪỬỮỰỲỴỶỸ][a-zàáâãèéêìíòóôõùúýăđĩũơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]+(?:\\s+[A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝĂĐĨŨƠƯẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼẾỀỂỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪỬỮỰỲỴỶỸ][a-zàáâãèéêìíòóôõùúýăđĩũơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]+){1,3}"
+      ],
+      "diem": 0.85,
+      "ngu_canh": [],
+      "loai_tru": [],
+      "them_khi_co_ngu_canh": 0.0,
+      "kiem_tra": ""
+    },
+    {
+      "loai": "DIA_CHI",
+      "mau": [
+        "(?<!\\w)[Ss]ố\\s+\\d{1,4}(?:\\s+ngõ\\s+\\d{1,4})?\\s+[A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝĂĐĨŨƠƯẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼẾỀỂỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪỬỮỰỲỴỶỸ][a-zàáâãèéêìíòóôõùúýăđĩũơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]+(?:\\s+[A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝĂĐĨŨƠƯẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼẾỀỂỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪỬỮỰỲỴỶỸ][a-zàáâãèéêìíòóôõùúýăđĩũơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]+){0,7}"
+      ],
+      "diem": 0.85,
+      "ngu_canh": [
+        "giao hàng",
+        "đón",
+        "địa chỉ",
+        "tới"
+      ],
+      "loai_tru": [],
+      "them_khi_co_ngu_canh": 0.1,
+      "kiem_tra": ""
     }
   ]
 }
